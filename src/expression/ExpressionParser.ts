@@ -1,5 +1,4 @@
-import { useI18n } from "vue-i18n";
-
+// import { useI18n } from "vue-i18n";
 export enum TokenType {
   /* 0 */ PLUS,
   /* 1 */ MINUS,
@@ -58,9 +57,9 @@ class Lexer {
   private nextChar: IteratorResult<string>;
   private prev?: Lexicon;
   private curr?: Lexicon;
-  private t;
   constructor(input: string) {
-    this.t = useI18n().t;
+    // WARNING: Using useI18n outside a Vue context caused runtime error
+    // this.t = useI18n().t;
     // JS strings are an iterable object
     // The iterator provides two important properties:
     // .done which is set to true when we reach the end of iteration
@@ -72,7 +71,7 @@ class Lexer {
   }
 
   lastToken(): string {
-    return this.prev?.text ?? this.t(`exprParser.startOfInput`); //"Start of input";
+    return this.prev?.text ?? `exprParser.startOfInput`; //"Start of input";
   }
   skipWhiteSpaces(): void {
     // \s is Regex for whitespace
@@ -214,8 +213,6 @@ class Lexer {
 }
 
 export class ExpressionParser {
-  // readonly { t } = useI18n()
-
   readonly EMPTY_MAP = new Map();
 
   /**

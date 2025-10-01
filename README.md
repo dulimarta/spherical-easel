@@ -110,6 +110,6 @@ After a successful document build, you will find a new directory `dist/docs`.
 5. Build and deploy (to production)
 
    ```
-   netlify build
+   netlify build --context production
    netlify deploy --prod
    ```
