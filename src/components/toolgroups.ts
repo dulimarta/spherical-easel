@@ -81,7 +81,11 @@ const toolGroupInternal: Array<ToolGroup> = [
   }
 ];
 
-export const toolGroups: Array<ToolButtonGroup> = toolGroupInternal.map(x => ({
-  group: x.group,
-  children: x.tools.map((t: ActionMode) => TOOL_DICTIONARY.get(t)!)
+export const toolGroups: Array<ToolButtonGroup> = toolGroupInternal
+  .filter(g => {
+     if (import.meta.env.MODE !== "production") return true;
+     else return !g.group.startsWith("DeveloperOnly")})
+  .map(x => ({
+    group: x.group,
+    children: x.tools.map((t: ActionMode) => TOOL_DICTIONARY.get(t)!)
 }));
