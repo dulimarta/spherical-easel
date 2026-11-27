@@ -62,18 +62,19 @@ yarn docs:build    # do this AFTER `bun build`
 
 After a successful document build, you will find a new directory `dist/docs`.
 
-# Local Deployment With Docker Container
+## Local Deployment With Docker Container
 
 1. Build a docker image from `Dockerfile`
 
-   ```
+   ```bash
    docker build --tag DDDDDDDD/easelgeo .
    ```
+
    In order to push the image to [Docker Hub](docker.io) `DDDDDDDD` must be your Docker Hub userid.
 
 2. (Optional) Push the image to Docker Hub
 
-   ```
+   ```bash
    docker login -u DDDDDDDD
    # Then enter your password or Docker Personal Access Token
    docker push DDDDDDDD/easelgo
@@ -81,35 +82,36 @@ After a successful document build, you will find a new directory `dist/docs`.
 
 3. Instantiate a container from the image and run locally
 
-   ```
+   ```bash
    docker run -it -p 9000:80 DDDDDDDD/easelgeo
    ```
+
    Then open the URL `localhost:9000` in your browser
 
-# Deployment to Netlify
+## Deployment to Netlify
 
 1. Install netlify CLI ([documentation](https://cli.netlify.com/))
 
-   ```
+   ```bash
    npm install -g netlify
    ```
 
 2. Login to your Netlify account
 
-   ```
+   ```bash
    netlify login
    ```
 
-4. Link your project
+3. Link your project
 
-   ```
+   ```bash
    # This will prompt you to enter the project URL or ID
    netlify link
    ```
 
-5. Build and deploy (to production)
+4. Build and deploy (to production)
 
-   ```
+   ```bash
    netlify build --context production
    netlify deploy --prod
    ```
