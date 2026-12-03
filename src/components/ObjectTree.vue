@@ -5,6 +5,7 @@
       <v-expansion-panels
         v-model="panels"
         multiple
+        data-tour="gr-expression"
         :style="{ gap: '8px', paddingRight: '8px', zIndex: 10 }">
         <v-expansion-panel>
           <v-expansion-panel-title>
@@ -141,6 +142,7 @@
           class="my-3"
           v-show="showExpressionSheet">
           <SENoduleList
+            data-tour="gr-measurements"
             :label="t('measurements', seExpressions.length)"
             :children="seExpressions"></SENoduleList>
         </v-sheet>
